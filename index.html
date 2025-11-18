@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sourav Subham — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Theme variables (light is default) */
+    :root{
+      --bg:#f5f6f7;
+      --text:#1b1c1d;
+      --muted:#6d7075;
+      --card:#ffffff;
+      --border:#e2e3e5;
+      --accent:#4da7ff;
+      --glass: rgba(0,0,0,0.03);
+      --radius:12px;
+      transition: background .35s ease, color .35s ease;
+    }
+    /* Dark theme overrides */
+    :root[data-theme='dark']{
+      --bg:#0f1113;
+      --text:#e8edf2;
+      --muted:#94a0ab;
+      --card:rgba(15,17,19,0.98);
+      --border:rgba(255,255,255,0.06);
+      --accent:#7dd3fc;
+      --glass: rgba(255,255,255,0.03);
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family:Inter,system-ui;
+      background:var(--bg);
+      color:var(--text);
+      display:flex;
+      min-height:100vh;
+      transition: background .35s ease, color .35s ease;
+    }
+
+    /* SIDEBAR */
+    .sidebar{
+      width:250px;
+      background:var(--card);
+      border-right:1px solid var(--border);
+      padding:28px 22px;
+      position:fixed;
+      top:0;
+      left:0;
+      height:100vh;
+      overflow-y:auto;
+      transition:background .35s, border-color .35s;
+    }
+    .sidebar .name{font-size:20px;font-weight:700;margin-bottom:4px}
+    .sidebar .role{font-size:14px;color:var(--muted);margin-bottom:18px}
+    .nav-section{margin-top:24px}
+    .nav-title{font-size:13px;color:var(--muted);margin-bottom:8px;text-transform:uppercase}
+    .nav-item{display:flex;align-items:center;padding:8px 10px;border-radius:8px;color:var(--text);font-size:14px;text-decoration:none;margin-bottom:6px;transition:background .15s}
+    .nav-item:hover{background:var(--glass)}
+
+    /* THEME TOGGLE */
+    .theme-toggle{
+      position:fixed;right:22px;top:18px;background:var(--card);border:1px solid var(--border);padding:8px;border-radius:999px;cursor:pointer;display:flex;align-items:center;gap:8px;z-index:60;box-shadow:0 6px 20px rgba(0,0,0,0.06);transition:transform .18s,background .25s, border-color .25s;
+    }
+    .theme-toggle:active{transform:scale(.98)}
+    .theme-icon{width:18px;height:18px;display:inline-block}
+    .theme-label{font-size:13px;color:var(--muted)}
+
+    /* MAIN CONTENT */
+    .content{
+      margin-left:260px;
+      padding:40px 40px;
+      width:100%;
+      max-width:1100px;
+    }
+
+    .card{
+      background:var(--card);
+      padding:26px;
+      border-radius:var(--radius);
+      border:1px solid var(--border);
+      margin-bottom:24px;
+      transition:background .3s, border-color .3s, transform .18s, box-shadow .18s;
+    }
+
+    h1{font-size:28px;margin-bottom:6px}
+    .subtext{color:var(--muted);font-size:15px;margin-bottom:16px}
+
+    /* TAGS */
+    .tag{display:inline-block;background:transparent;padding:8px 12px;border-radius:20px;font-size:13px;margin-right:8px;margin-bottom:8px;color:var(--muted);border:1px solid var(--border)}
+
+    /* EXPERIENCE */
+    .exp-item{margin-bottom:18px}
+    .exp-role{font-weight:600;font-size:15px}
+    .exp-company{color:var(--muted);margin-bottom:4px}
+    .exp-time{font-size:13px;color:var(--muted)}
+
+    /* PROJECT GRID */
+    .project-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .project-thumb{width:100%;border-radius:12px;margin-bottom:12px;border:1px solid var(--border)}
+    .project-title{font-size:16px;font-weight:600;margin-bottom:4px}
+    .project-desc{font-size:14px;color:var(--muted)}
+
+    /* ABOUT section grid to match Ben's layout */
+    .about-grid{display:grid;grid-template-columns:1fr 320px;gap:18px;align-items:start}
+    .photo-card{background:var(--card);border:1px solid var(--border);padding:12px;border-radius:12px;display:flex;flex-direction:column;gap:12px}
+    .photo-wrap{width:100%;height:240px;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,var(--accent),#9bd5ff);display:flex;align-items:center;justify-content:center}
+    .photo-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+    .contact-quick{padding:12px;border-radius:10px;border:1px dashed var(--border);text-align:center;color:var(--accent);font-weight:600}
+
+    /* small badge like "New" */
+    .badge{display:inline-block;background:var(--accent);color:white;padding:6px 8px;border-radius:999px;font-size:12px}
+
+    @media(max-width:900px){
+      .project-grid{grid-template-columns:1fr}
+      .sidebar{position:relative;width:100%;height:auto;border-right:none;border-bottom:1px solid var(--border)}
+      .content{margin-left:0;padding:20px}
+      .about-grid{grid-template-columns:1fr}
+      .photo-wrap{height:180px}
+    }
+  /* PROJECT CARD HOVER & MODAL */
+    .project-card{
+      background:var(--card);
+      border:1px solid var(--border);
+      padding:14px;
+      border-radius:12px;
+      transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+      cursor:pointer;
+    }
+    .project-card:hover{
+      transform:translateY(-4px) scale(1.015);
+      box-shadow:0 10px 25px rgba(0,0,0,0.08);
+      border-color:var(--accent);
+    }
+    /* MODAL */
+    .modal-overlay{
+      position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.55);
+      display:none;align-items:center;justify-content:center;z-index:200;
+    }
+    .modal{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:12px;
+      padding:24px;
+      max-width:520px;
+      width:90%;
+      box-shadow:0 12px 30px rgba(0,0,0,0.15);
+      animation:pop .25s ease;
+    }
+    @keyframes pop{from{transform:scale(.92);opacity:0;} to{transform:scale(1);opacity:1;}}
+    .modal-close{
+      text-align:right;font-size:14px;color:var(--accent);cursor:pointer;margin-bottom:10px;
+    }
+</style>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="name">Sourav Subham</div>
+    <div class="role">Full-Stack Developer</div>
+
+    <div class="nav-section">
+      <div class="nav-title">Navigation</div>
+      <a href="#home" class="nav-item">Home</a>
+      <a href="#projects" class="nav-item">Projects</a>
+      <a href="#about" class="nav-item">About me</a>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-title">Social</div>
+      <a href="https://www.linkedin.com/in/sourav-subham-4708a4251" class="nav-item" target="_blank">LinkedIn</a>
+      <a href="https://github.com/Sourav93-subh" class="nav-item" target="_blank">GitHub</a>
+      <a href="mailto:redsouravsubham@gmail.com" class="nav-item">Email me!</a>
+    </div>
+
+    <div class="nav-section">
+      <a href="#cv" class="nav-item">Read my CV</a>
+      <a href="#contact" class="nav-item">Contact me</a>
+    </div>
+  </aside>
+
+  <!-- THEME TOGGLE -->
+  <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+    <svg class="theme-icon" id="iconSun" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+      <path d="M12 4V2M12 22v-2M4 12H2M22 12h-2M5 5L3.6 3.6M20.4 20.4L19 19M19 5l1.4-1.4M3.6 20.4L5 19" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.5"/>
+    </svg>
+    <svg class="theme-icon" id="iconMoon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden style="display:none">
+      <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span class="theme-label" id="themeLabel">Light</span>
+  </button>
+
+  <!-- MAIN CONTENT -->
+  <main class="content">
+
+    <!-- HOME SECTION -->
+    <section id="home" class="card">
+      <h1>Hi, I'm Sourav!</h1>
+      <div class="subtext">Full-Stack Developer • ML Enthusiast</div>
+      <p style="font-size:15px;line-height:1.6;color:var(--muted)">
+        I build scalable full-stack systems, automation tools, and ML-driven applications.
+        I love turning ideas into fully working products with clean engineering and fast execution.
+      </p>
+      <br>
+
+      <div class="tag">CSE @ VIT Bhopal</div>
+      <div class="tag">Full-stack</div>
+      <div class="tag">Machine Learning</div>
+      <div class="tag">Automation</div>
+      <div class="tag">Cloud (AWS)</div>
+      <div class="tag">Open to Opportunities</div>
+    </section>
+
+    <!-- SPECIALIZATION -->
+    <section class="card">
+      <h2 style="font-size:20px;margin-bottom:12px">Specialising in:</h2>
+      <div class="tag">Frontend (React, Angular)</div>
+      <div class="tag">Backend APIs (Node, Express)</div>
+      <div class="tag">Design Systems</div>
+      <div class="tag">Cloud Deployment</div>
+      <div class="tag">Scripting & Automation</div>
+      <div class="tag">AI/ML Solutions</div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="card">
+      <h2 style="font-size:20px;margin-bottom:12px">Experience</h2>
+
+      <div class="exp-item">
+        <div class="exp-role">Web Development Intern</div>
+        <div class="exp-company">Unified Mentor</div>
+        <div class="exp-time">Dec 2024 – Feb 2025 (Remote)</div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-role">Coding Department Lead</div>
+        <div class="exp-company">Robotics Club, VIT Bhopal</div>
+        <div class="exp-time">Oct 2023 – Dec 2024</div>
+      </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects" class="card">
+      <h2 style="font-size:22px;margin-bottom:16px">My work</h2>
+      <p class="subtext">Some of my impactful projects and experiments.</p>
+
+      <div class="project-grid">
+
+        <div class="project-card">
+          <img src="image copy 2.png" class="project-thumb" alt="project thumbnail">
+          <div class="project-title">Credit Card Fraud Detection</div>
+          <div class="project-desc">ML model using Random Forest + SMOTE for high recall & precision.</div>
+        </div>
+
+        <div class="project-card">
+          <img src="image copy 3.png" class="project-thumb" alt="project thumbnail">
+          <div class="project-title">Plant Leaf Disease Detection</div>
+          <div class="project-desc">CNN classifier with React + Flask full-stack pipeline.</div>
+        </div>
+
+        <div class="project-card">
+          <img src="image copy 4.png" class="project-thumb" alt="project thumbnail">
+          <div class="project-title"></div>
+          <div class="project-desc">WebSockets multi-room messaging with auth & notifications.</div>
+        </div>
+
+        <div class="project-card">
+          <img src="image copy 6.png" class="project-thumb" alt="project thumbnail">
+          <div class="project-title">Finance Tracker & Automation Tools</div>
+          <div class="project-desc">Python-based automation & budgeting workflow tools.</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="card">
+      <div class="about-grid">
+        <div>
+          <h2 style="font-size:26px;margin-bottom:6px">Hi, I'm Sourav!</h2>
+          <div class="subtext">Full-Stack Developer • ML Enthusiast</div>
+
+          <p style="color:var(--muted);line-height:1.65;font-size:15px;margin-bottom:12px">
+            I designed and built my first real project during college and since then I’ve been obsessed with turning ideas into real working products.
+            I enjoy building end-to-end systems — from frontend design to backend engineering, automation scripting, and cloud deployment.
+          </p>
+
+          <p style="color:var(--muted);line-height:1.65;font-size:15px;margin-bottom:12px">
+            When I’m not working, I’m usually experimenting with new technologies, improving my systems-design skills, learning automation workflows,
+            contributing to projects, or mentoring juniors in the Robotics Club at VIT Bhopal.
+          </p>
+
+          <h3 style="font-size:17px;margin-top:8px;margin-bottom:10px;color:var(--text)">Summary</h3>
+          <div class="tag">CSE @ VIT Bhopal</div>
+          <div class="tag">Over 2 years experience</div>
+          <div class="tag">India</div>
+          <div class="tag">Open to opportunities</div>
+
+          <h3 style="font-size:17px;margin-top:16px;margin-bottom:10px;color:var(--text)">Specialising in:</h3>
+          <div class="tag">Full-stack development</div>
+          <div class="tag">Automation scripting</div>
+          <div class="tag">Machine Learning</div>
+          <div class="tag">Backend APIs</div>
+          <div class="tag">Cloud (AWS)</div>
+          <div class="tag">UI engineering</div>
+
+          <h3 style="font-size:17px;margin-top:16px;margin-bottom:10px;color:var(--text)">Experience</h3>
+          <div class="exp-item">
+            <div class="exp-role">Web Development Intern</div>
+            <div class="exp-company">Unified Mentor</div>
+            <div class="exp-time">2024–2025</div>
+          </div>
+
+          <div class="exp-item">
+            <div class="exp-role">Coding Lead</div>
+            <div class="exp-company">Robotics Club, VIT Bhopal</div>
+            <div class="exp-time">2023–2024</div>
+          </div>
+        </div>
+
+        <!-- PHOTO + quick contact panel (you can replace the img src with your own) -->
+        <aside>
+          <div class="photo-card">
+            <div class="photo-wrap">
+              <!-- Replace the src below with your image path, or drop an image with id "profileImage" -->
+              <img id="profileImage" src="image.png" alt="Sourav Subham">
+
+            </div>
+
+            <div class="contact-quick">Want to contact me? <br><a href="mailto:redsouravsubham@gmail.com" style="color:var(--accent);text-decoration:none">Send an email</a></div>
+
+            <div style="display:flex;gap:10px;align-items:center;justify-content:space-between">
+              <div style="font-size:13px;color:var(--muted)">Currently</div>
+              <div class="badge">Open</div>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="card">
+      <h2 style="font-size:22px;margin-bottom:16px">Contact</h2>
+      <p>Email: <a href="mailto:redsouravsubham@gmail.com" style="color:var(--accent)">redsouravsubham@gmail.com</a></p>
+      <p>LinkedIn: <a href="https://www.linkedin.com/in/sourav-subham-4708a4251" style="color:var(--accent)">linkedin.com/in/sourav-subham</a></p>
+      <p>GitHub: <a href="https://github.com/Sourav93-subh" style="color:var(--accent)">github.com/Sourav93-subh</a></p>
+    </section>
+
+  </main>
+
+  <script>
+    // Theme toggle logic with animation + persistency
+    const root = document.documentElement;
+    const toggle = document.getElementById('themeToggle');
+    const label = document.getElementById('themeLabel');
+    const iconSun = document.getElementById('iconSun');
+    const iconMoon = document.getElementById('iconMoon');
+
+    // initialize theme from localStorage or prefers-color-scheme
+    const saved = localStorage.getItem('theme');
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    let current = saved || (prefersDark ? 'dark' : 'light');
+    root.setAttribute('data-theme', current);
+    updateToggleUI();
+
+    function updateToggleUI(){
+      if(root.getAttribute('data-theme') === 'dark'){
+        label.textContent = 'Dark';
+        iconSun.style.display = 'none';
+        iconMoon.style.display = 'inline-block';
+      } else {
+        label.textContent = 'Light';
+        iconSun.style.display = 'inline-block';
+        iconMoon.style.display = 'none';
+      }
+    }
+
+    toggle.addEventListener('click', ()=>{
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.animate([{opacity:0.96, transform:'scale(.995)'},{opacity:1, transform:'scale(1)'}],{duration:220,easing:'ease'});
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+      updateToggleUI();
+    });
+
+    // small defensive: if user hasn't set profile image, show a soft placeholder color
+    const img = document.getElementById('profileImage');
+    img.addEventListener('error', ()=>{
+      img.style.display='none';
+      // leave photo-wrap background gradient as placeholder
+    });
+  </script>
+</body>
+</html>
+
+
